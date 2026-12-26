@@ -1,0 +1,137 @@
+{
+  "order_id": 12809,
+  "rubric_version": "1.0.0",
+  "scoring_mode": "binary_pass_fail",
+  "dimensions": {
+    "visual": [
+      {
+        "id": "VIS-01",
+        "requirement_id": "REQ-01",
+        "criterion": "3D 画布铺满视口且成功渲染 AT-M6 监听音箱主体（非空白、非纯色崩溃画布）",
+        "check_type": "yes_no",
+        "verification": "Playwright 读取 Canvas 像素颜色方差 > 15 且人工核对 01_default_matte_dark.png"
+      },
+      {
+        "id": "VIS-02",
+        "requirement_id": "REQ-01",
+        "criterion": "6 大声学部件（圆角箱体、微孔网罩、丝膜高音导波盘、凯夫拉编织低音、分频器 PCB、CNC 鳍片功放背板）均具备清晰可辨的程序化立体结构与纹理层次",
+        "check_type": "yes_no",
+        "verification": "核对 01_default_matte_dark.png、02_exploded_walnut_warm.png 与 04_hotspot_crossover.png"
+      },
+      {
+        "id": "VIS-03",
+        "requirement_id": "REQ-03",
+        "criterion": "4 套涂装材质（曜石哑光黑、北美胡桃木纹、阳极钛银金属、陶瓷奶油白）视觉质感差异清晰，木纹与金属反射层次明显",
+        "check_type": "yes_no",
+        "verification": "核对切换前后截图像素差异 > 3% 并人工核验三套代表截图"
+      },
+      {
+        "id": "VIS-04",
+        "requirement_id": "REQ-04",
+        "criterion": "3 套影棚布光预设（暗室轮廓光、柔和日光棚、暖色声学展厅）氛围、光影层次与浅/深色 UI 主题对比度均清晰合规",
+        "check_type": "yes_no",
+        "verification": "核对 01_default_matte_dark.png、02_exploded_walnut_warm.png 与 03_titanium_daylight.png"
+      },
+      {
+        "id": "VIS-05",
+        "requirement_id": "REQ-05",
+        "criterion": "左侧产品卡、左下参数卡与右侧控制台布局整洁无文字溢出，且不遮挡居中 3D 音箱主体",
+        "check_type": "yes_no",
+        "verification": "1280×720 视口下人工复核 4 张实拍截图及 DOM 边界无重叠"
+      },
+      {
+        "id": "VIS-06",
+        "requirement_id": "REQ-06",
+        "criterion": "爆炸度 100% 展开时 6 大部件层次分明、无穿模叠压",
+        "check_type": "yes_no",
+        "verification": "几何间距检验 + 人工核对 02_exploded_walnut_warm.png"
+      }
+    ],
+    "functional": [
+      {
+        "id": "FUNC-01",
+        "requirement_id": "REQ-02",
+        "criterion": "OrbitControls 阻尼轨道旋转与缩放正常，复位视角与自动旋转开关有效",
+        "check_type": "yes_no",
+        "verification": "Playwright 执行相机偏移、点击复位视角与自动旋转切换并验证状态"
+      },
+      {
+        "id": "FUNC-02",
+        "requirement_id": "REQ-06",
+        "criterion": "爆炸拆解滑块与「完整组装」「全结构拆解」按钮实时联动更新 6 大部件空间位置与百分比读数",
+        "check_type": "yes_no",
+        "verification": "verify_ui.mjs 驱动滑块与快捷按钮并校验 DOM 读数与 3D 坐标同步变化"
+      },
+      {
+        "id": "FUNC-03",
+        "requirement_id": "REQ-03",
+        "criterion": "点击 4 套涂装按钮均正确切换箱体材质并高亮对应选中项",
+        "check_type": "yes_no",
+        "verification": "verify_ui.mjs 依次点击 4 个材质按钮并核对 window.__PRODUCT_3D__.getState().materialId"
+      },
+      {
+        "id": "FUNC-04",
+        "requirement_id": "REQ-04",
+        "criterion": "点击 3 套影棚灯光按钮均正确切换灯光与背景，日光模式自动切浅色主题",
+        "check_type": "yes_no",
+        "verification": "verify_ui.mjs 依次点击 3 个灯光按钮并核对 lightingId 与 data-theme 属性"
+      },
+      {
+        "id": "FUNC-05",
+        "requirement_id": "REQ-07",
+        "criterion": "点击 4 个声学热点按钮或 3D 浮标均触发相机聚焦至目标机位并弹出对应声学参数卡片，支持关闭",
+        "check_type": "yes_no",
+        "verification": "verify_ui.mjs 依次触发 4 个热点，校验卡片可见性、标题文本、相机位移与关闭操作"
+      },
+      {
+        "id": "FUNC-06",
+        "requirement_id": "REQ-08",
+        "criterion": "全部部件、涂装、灯光与热点参数由 02_inputs/product_specs.json 单一数据源驱动",
+        "check_type": "yes_no",
+        "verification": "代码检查 vite.config.js @specs 别名与 verify_rubric.mjs 规格一致性核验"
+      }
+    ],
+    "quantitative": [
+      {
+        "id": "QUANT-01",
+        "requirement_id": "REQ-06",
+        "criterion": "爆炸系数由 0 递增至 1 时，全部 5 个可动部件相对主箱体的欧氏距离严格单调递增且满足规格位移向量的精确线性插值（误差 < 1e-4）",
+        "check_type": "yes_no",
+        "threshold": "max_error < 0.0001",
+        "verification": "node 04_rubric/verify_rubric.mjs 与 verify_ui.mjs 实时世界坐标校验"
+      },
+      {
+        "id": "QUANT-02",
+        "requirement_id": "REQ-06",
+        "criterion": "爆炸系数从 1.0 复位归零至 0.0 时，全部 6 大部件位置精确回归 base_position，最大误差 < 1e-4",
+        "check_type": "yes_no",
+        "threshold": "reset_max_error < 0.0001",
+        "verification": "verify_rubric.mjs 与 verify_ui.mjs 复位坐标校验"
+      },
+      {
+        "id": "QUANT-03",
+        "requirement_id": "REQ-09",
+        "criterion": "干净环境 npm ci && npm run build 退出码为 0，无头浏览器加载与全套交互过程 console.error = 0、pageerror = 0、WebGL 错误 = 0",
+        "check_type": "yes_no",
+        "threshold": "build_exit_code == 0 && console_errors == 0 && page_errors == 0",
+        "verification": "npm ci && npm run build 及 verify_ui.mjs 输出 ui_report.json"
+      },
+      {
+        "id": "QUANT-04",
+        "requirement_id": "REQ-10",
+        "criterion": "window.__PRODUCT_3D__.getState() 返回完整就绪快照（ready=true、6 部件坐标、相机坐标、材质与灯光 ID）且热点聚焦后相机距预设目标点误差 < 0.05",
+        "check_type": "yes_no",
+        "threshold": "camera_focus_error < 0.05",
+        "verification": "verify_ui.mjs 断言校验"
+      },
+      {
+        "id": "QUANT-05",
+        "requirement_id": "REQ-12",
+        "criterion": "metadata.json 绑定单号 #12809 与 B1 3D 场景·产品展示元数据一致，且 manifest.sha256 全仓文件哈希校验 100% 通过（退出码 0）",
+        "check_type": "yes_no",
+        "threshold": "exit_code == 0 && mismatched_files == 0",
+        "verification": "node 04_rubric/check_scope_and_manifest.mjs"
+      }
+    ]
+  }
+}

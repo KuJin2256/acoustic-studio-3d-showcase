@@ -1,0 +1,18 @@
+{
+  "name": "acoustic-studio-3d-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AT-M6 Studio Reference Modular Nearfield Monitor 3D Interactive Showcase (Three.js + Vite)",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "vite": "^6.1.0"
+  }
+}

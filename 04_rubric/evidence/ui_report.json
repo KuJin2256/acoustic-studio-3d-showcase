@@ -1,0 +1,185 @@
+{
+  "order_id": 12809,
+  "timestamp": "2026-12-26T07:30:32.622Z",
+  "node_version": "v26.14.0",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "screenshots": [
+    "04_rubric/evidence/screenshots/01_default_matte_dark.png",
+    "04_rubric/evidence/screenshots/02_exploded_walnut_warm.png",
+    "04_rubric/evidence/screenshots/03_titanium_daylight.png",
+    "04_rubric/evidence/screenshots/04_hotspot_crossover.png",
+    "04_rubric/evidence/screenshots/05_hotspot_tweeter_silk.png",
+    "04_rubric/evidence/screenshots/06_hotspot_woofer_kevlar.png"
+  ],
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "QUANT-04-INIT",
+      "desc": "window.__PRODUCT_3D__ 初始化就绪并暴露 6 部件世界坐标",
+      "passed": true,
+      "detail": {
+        "ready": true,
+        "partsCount": 6,
+        "canvasSize": {
+          "width": 1280,
+          "height": 720
+        }
+      }
+    },
+    {
+      "id": "VIS-01-NONBLANK",
+      "desc": "3D WebGL 主画布非空白且具备有效明暗层次",
+      "passed": true,
+      "detail": {
+        "mean": 47.54,
+        "std": 34.22
+      }
+    },
+    {
+      "id": "FUNC-03-MATERIALS",
+      "desc": "4 套工业涂装材质点击切换全部生效",
+      "passed": true,
+      "detail": [
+        {
+          "expected": "matte_black",
+          "actual": "matte_black",
+          "ok": true
+        },
+        {
+          "expected": "walnut_wood",
+          "actual": "walnut_wood",
+          "ok": true
+        },
+        {
+          "expected": "titanium_silver",
+          "actual": "titanium_silver",
+          "ok": true
+        },
+        {
+          "expected": "cream_white",
+          "actual": "cream_white",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "FUNC-04-LIGHTINGS",
+      "desc": "3 套影棚灯光切换及日光浅色主题适配生效",
+      "passed": true,
+      "detail": [
+        {
+          "expected": "studio_dark",
+          "actual": "studio_dark",
+          "theme": "dark",
+          "ok": true
+        },
+        {
+          "expected": "soft_daylight",
+          "actual": "soft_daylight",
+          "theme": "light",
+          "ok": true
+        },
+        {
+          "expected": "warm_gallery",
+          "actual": "warm_gallery",
+          "theme": "dark",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "QUANT-01-UI-EXPLODE",
+      "desc": "浏览器端爆炸拆解 0→1 所有 5 个可动部件距离显著增大且组装/拆解按钮高亮联动",
+      "passed": true,
+      "detail": {
+        "btnToggleOk": true,
+        "grille": {
+          "d0": 1.435026,
+          "d1": 3.811889,
+          "delta": 2.3769
+        },
+        "tweeter": {
+          "d0": 1.672872,
+          "d1": 3.016637,
+          "delta": 1.3438
+        },
+        "woofer": {
+          "d0": 1.39714,
+          "d1": 2.507987,
+          "delta": 1.1108
+        },
+        "crossover_pcb": {
+          "d0": 0.158114,
+          "d1": 1.642863,
+          "delta": 1.4847
+        },
+        "amp_backplate": {
+          "d0": 1.390144,
+          "d1": 2.87007,
+          "delta": 1.4799
+        }
+      }
+    },
+    {
+      "id": "QUANT-02-UI-RESET",
+      "desc": "爆炸归零后全部 6 部件世界坐标复位误差 < 1e-4",
+      "passed": true,
+      "detail": {
+        "max_reset_error": 0
+      }
+    },
+    {
+      "id": "FUNC-05-HOTSPOTS",
+      "desc": "4 个热点聚焦相机到位误差 < 0.05 且正确展示声学参数卡",
+      "passed": true,
+      "detail": [
+        {
+          "id": "tweeter_focus",
+          "camErr": 0,
+          "cardVisible": true,
+          "ok": true
+        },
+        {
+          "id": "woofer_focus",
+          "camErr": 0,
+          "cardVisible": true,
+          "ok": true
+        },
+        {
+          "id": "crossover_focus",
+          "camErr": 0,
+          "cardVisible": true,
+          "ok": true
+        },
+        {
+          "id": "amp_focus",
+          "camErr": 0,
+          "cardVisible": true,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "FUNC-01-CONTROLS",
+      "desc": "关闭参数卡、自动旋转开关与复位视角回归初始机位有效",
+      "passed": true,
+      "detail": {
+        "cardHidden": true,
+        "autoRotate": true,
+        "camErr": 0.0034828149534536688
+      }
+    },
+    {
+      "id": "QUANT-03-ZERO-ERRORS",
+      "desc": "无头 WebGL 渲染与全套交互过程零 console.error 与零 pageerror",
+      "passed": true,
+      "detail": {
+        "consoleErrors": [],
+        "pageErrors": []
+      }
+    }
+  ]
+}

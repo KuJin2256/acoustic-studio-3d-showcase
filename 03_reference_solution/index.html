@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='32' cy='21' r='8' fill='%2338bdf8'/%3E%3Ccircle cx='32' cy='43' r='13' fill='none' stroke='%23e2b846' stroke-width='5'/%3E%3Ccircle cx='32' cy='43' r='4' fill='%23f8fafc'/%3E%3C/svg%3E" />
+    <title>声学透视台 · AT-M6 Studio Reference 3D 交互展台</title>
+  </head>
+  <body data-theme="dark">
+    <div id="app">
+      <div id="canvas-container" aria-label="AT-M6 监听音箱 3D 交互展示画布"></div>
+
+      <!-- 3D 空间投影热点标注层 -->
+      <div id="hotspot-layer" aria-label="声学部件交互热点"></div>
+
+      <!-- 左上产品标识头 -->
+      <header class="brand-card" id="brand-card">
+        <div class="brand-kicker">ACOUSTIC STUDIO · 3D SHOWCASE</div>
+        <h1 class="brand-title" id="product-name">AT-M6 Studio Reference</h1>
+        <p class="brand-sub" id="product-sub">6.5 英寸双功放模块化近场参考监听音箱</p>
+        <div class="brand-badges">
+          <span class="badge" id="badge-freq">38 Hz – 28 kHz</span>
+          <span class="badge" id="badge-power">160W Bi-Amp</span>
+          <span class="badge" id="badge-xo">2150 Hz LR4</span>
+        </div>
+      </header>
+
+      <!-- 左下选中热点声学参数卡片 -->
+      <section class="spec-card hidden" id="hotspot-card" aria-live="polite">
+        <div class="spec-card-header">
+          <span class="spec-kicker">声学结构详情</span>
+          <button class="icon-close" id="btn-close-card" type="button" aria-label="关闭参数卡片">×</button>
+        </div>
+        <h2 class="spec-title" id="card-title"></h2>
+        <p class="spec-summary" id="card-summary"></p>
+        <dl class="spec-metrics" id="card-metrics"></dl>
+      </section>
+
+      <!-- 底部操作提示条 -->
+      <div class="hint-pill" id="hint-pill">
+        左键旋转 · 滚轮缩放 · 右键平移 · 点击编号聚焦部件
+      </div>
+
+      <!-- 右侧磨砂控制台 -->
+      <aside class="control-panel" id="control-panel" aria-label="3D 展台控制面板">
+        <div class="panel-header">
+          <span class="panel-title">展台控制台</span>
+          <span class="status-dot" id="status-explode-readout">0%</span>
+        </div>
+
+        <div class="control-section">
+          <div class="section-head">
+            <label for="explode-slider">结构爆炸拆解</label>
+            <span class="section-meta">6 大模块化部件</span>
+          </div>
+          <input
+            id="explode-slider"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="0"
+            aria-label="结构爆炸拆解百分比"
+          />
+          <div class="btn-row two-col">
+            <button type="button" class="ctrl-btn active" id="btn-assemble">完整组装</button>
+            <button type="button" class="ctrl-btn" id="btn-explode-full">全结构拆解</button>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <div class="section-head">
+            <span>工业涂装材质</span>
+            <span class="section-meta">PBR 程序化贴图</span>
+          </div>
+          <div class="swatch-grid" id="material-grid"></div>
+        </div>
+
+        <div class="control-section">
+          <div class="section-head">
+            <span>演播室布光预设</span>
+            <span class="section-meta">3 套影棚灯组</span>
+          </div>
+          <div class="btn-row three-col" id="lighting-grid"></div>
+        </div>
+
+        <div class="control-section">
+          <div class="section-head">
+            <span>声学结构热点</span>
+            <span class="section-meta">平滑相机聚焦</span>
+          </div>
+          <div class="hotspot-grid" id="hotspot-grid"></div>
+        </div>
+
+        <div class="control-section compact-footer">
+          <div class="btn-row two-col">
+            <button type="button" class="ctrl-btn" id="btn-reset-view">复位视角</button>
+            <button type="button" class="ctrl-btn" id="btn-auto-rotate" aria-pressed="false">自动旋转</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+{
+  "order_id": 12809,
+  "timestamp": "2026-12-26T07:29:43.209Z",
+  "node_version": "v26.14.0",
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "SPEC-COUNT",
+      "description": "产品规格含 6 大部件、4 套涂装、3 套灯光、4 个热点",
+      "passed": true,
+      "detail": {
+        "parts": 6,
+        "materials": 4,
+        "lightings": 3,
+        "hotspots": 4
+      }
+    },
+    {
+      "id": "QUANT-01-MONO",
+      "description": "5 个可动部件在 explode 0→1 过程中相对主箱体距离严格单调递增",
+      "passed": true,
+      "detail": {
+        "grille": {
+          "dist_t0": 1.435026,
+          "dist_t05": 2.622747,
+          "dist_t1": 3.811889,
+          "delta_t1_vs_t0": 2.376863,
+          "reset_error": 0
+        },
+        "tweeter": {
+          "dist_t0": 1.672872,
+          "dist_t05": 2.335294,
+          "dist_t1": 3.016637,
+          "delta_t1_vs_t0": 1.343765,
+          "reset_error": 0
+        },
+        "woofer": {
+          "dist_t0": 1.39714,
+          "dist_t05": 1.952562,
+          "dist_t1": 2.507987,
+          "delta_t1_vs_t0": 1.110847,
+          "reset_error": 0
+        },
+        "crossover_pcb": {
+          "dist_t0": 0.158114,
+          "dist_t05": 0.834865,
+          "dist_t1": 1.642863,
+          "delta_t1_vs_t0": 1.484749,
+          "reset_error": 0
+        },
+        "amp_backplate": {
+          "dist_t0": 1.390144,
+          "dist_t05": 2.130094,
+          "dist_t1": 2.87007,
+          "delta_t1_vs_t0": 1.479926,
+          "reset_error": 0
+        }
+      }
+    },
+    {
+      "id": "QUANT-02-RESET",
+      "description": "全部部件归零复位最大误差 < 1e-4",
+      "passed": true,
+      "detail": {
+        "max_reset_error": 0,
+        "threshold": 0.0001
+      }
+    },
+    {
+      "id": "VIS-06-SEPARATION",
+      "description": "全拆解态 (explode=1.0) 任意两部件质心最小间距 >= 1.25 场景单位（防叠压）",
+      "passed": true,
+      "detail": {
+        "min_pair_distance": 1.5385,
+        "closest_pair": "grille <-> woofer",
+        "threshold": 1.25
+      }
+    },
+    {
+      "id": "FUNC-05-HOTSPOTS",
+      "description": "4 个热点均绑定有效部件并具备完整机位坐标与 >= 3 项声学参数",
+      "passed": true,
+      "detail": [
+        {
+          "id": "tweeter_focus",
+          "part_id": "tweeter",
+          "metrics": 3
+        },
+        {
+          "id": "woofer_focus",
+          "part_id": "woofer",
+          "metrics": 3
+        },
+        {
+          "id": "crossover_focus",
+          "part_id": "crossover_pcb",
+          "metrics": 3
+        },
+        {
+          "id": "amp_focus",
+          "part_id": "amp_backplate",
+          "metrics": 3
+        }
+      ]
+    }
+  ]
+}

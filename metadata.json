@@ -1,0 +1,16 @@
+{
+  "order_id": 12809,
+  "task_code": "#03798",
+  "track": "B1 Visual Coding",
+  "domain": "3D 场景",
+  "scenario": "产品展示",
+  "difficulty": "medium",
+  "title": "声学透视台：模块化桌面监听音箱 3D 交互拆解与材质光照展台",
+  "title_en": "Acoustic Studio 3D Showcase: Modular Desktop Reference Monitor",
+  "product_model": "AT-M6 Studio Reference",
+  "engine": "Three.js + Vite",
+  "license": "MIT",
+  "rights_cover_ai_training_and_modification": true,
+  "exclusivity_statement": "Dedicated exclusively to ClawHunt order #12809; never cross-submitted to any other order.",
+  "created_date": "2026-12-26"
+}

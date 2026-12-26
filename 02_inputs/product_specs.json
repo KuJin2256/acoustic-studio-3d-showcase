@@ -1,0 +1,218 @@
+{
+  "product": {
+    "id": "at-m6-studio-reference",
+    "name": "AT-M6 Studio Reference",
+    "subtitle": "6.5\" Bi-Amplified Modular Nearfield Monitor",
+    "subtitle_zh": "6.5 英寸双功放模块化近场参考监听音箱",
+    "frequency_response_hz": "38 Hz – 28 kHz (±1.5 dB)",
+    "total_power_w": 160,
+    "crossover_hz": 2150,
+    "dimensions_mm": { "width": 224, "height": 348, "depth": 276 },
+    "unit_scale": "1 scene unit = 100 mm"
+  },
+  "default_camera": {
+    "position": [5.65, 2.22, 6.85],
+    "target": [0.18, -0.02, 0.0],
+    "fov": 38
+  },
+  "parts": [
+    {
+      "id": "cabinet",
+      "name_zh": "声学倒角箱体与前置倒相管",
+      "name_en": "Acoustic Beveled Cabinet & Front Port",
+      "base_position": [0.0, 0.0, 0.0],
+      "explode_offset": [0.0, 0.0, 0.0],
+      "role": "18mm 高密度 MDF 复合阻尼箱体，前置低湍流条形倒相管与底部硅胶隔离脚垫，抑制桌面驻波共振。"
+    },
+    {
+      "id": "grille",
+      "name_zh": "磁吸穿孔金属防尘网罩",
+      "name_en": "Magnetic Perforated Metal Grille",
+      "base_position": [0.0, 0.12, 1.43],
+      "explode_offset": [0.0, 0.0, 2.38],
+      "role": "声学通透率 86% 微孔阳极金属网罩，四点钕铁硼隐藏磁吸定位，快速拆装无螺孔外露。"
+    },
+    {
+      "id": "tweeter",
+      "name_zh": "28mm 丝膜球顶高音与铝制导波盘",
+      "name_en": "28mm Silk-Dome Tweeter & Waveguide",
+      "base_position": [0.0, 0.96, 1.37],
+      "explode_offset": [0.0, 0.28, 1.38],
+      "role": "CNC 切削浅指数铝制声学导波盘耦合 28mm 阻尼丝膜球顶，拓展水平 110° 均匀高频扩散。"
+    },
+    {
+      "id": "woofer",
+      "name_zh": "6.5 英寸凯夫拉编织低音单元",
+      "name_en": "6.5\" Woven Kevlar Mid-Woofer",
+      "base_position": [0.0, -0.32, 1.36],
+      "explode_offset": [0.0, -0.26, 1.08],
+      "role": "轻质高刚性凯夫拉编织锥盆搭配长冲程丁基橡胶折环与压铸铝盆架，呈现精准瞬态低频。"
+    },
+    {
+      "id": "crossover_pcb",
+      "name_zh": "内部双层精密分频器 PCB",
+      "name_en": "Internal 4th-Order Crossover PCB",
+      "base_position": [0.0, -0.05, -0.15],
+      "explode_offset": [1.62, 0.16, -0.10],
+      "role": "四阶 Linkwitz-Riley 2150 Hz 分频网络，采用聚丙烯薄膜音频电容、无氧铜空心电感与无感水泥电阻。"
+    },
+    {
+      "id": "amp_backplate",
+      "name_zh": "后置 CNC 散热鳍片功放背板",
+      "name_en": "Rear CNC Finned Bi-Amp Backplate",
+      "base_position": [0.0, 0.02, -1.39],
+      "explode_offset": [0.0, 0.0, -1.48],
+      "role": "双通道 D 类 100W+60W 独立功放模块，一体压铸深槽散热鳍片，配备 XLR/TRS 平衡输入与衰减旋钮。"
+    }
+  ],
+  "materials": [
+    {
+      "id": "matte_black",
+      "name_zh": "曜石哑光黑",
+      "name_en": "Obsidian Matte Black",
+      "swatch": "#20242b",
+      "color": "#1e2229",
+      "roughness": 0.72,
+      "metalness": 0.14,
+      "clearcoat": 0.06,
+      "texture_type": "matte_grain"
+    },
+    {
+      "id": "walnut_wood",
+      "name_zh": "北美胡桃木纹",
+      "name_en": "American Walnut",
+      "swatch": "#6f472d",
+      "color": "#7b4f33",
+      "roughness": 0.56,
+      "metalness": 0.04,
+      "clearcoat": 0.18,
+      "texture_type": "walnut_wood"
+    },
+    {
+      "id": "titanium_silver",
+      "name_zh": "阳极钛银金属",
+      "name_en": "Anodized Titanium",
+      "swatch": "#a4adb8",
+      "color": "#aeb6c0",
+      "roughness": 0.34,
+      "metalness": 0.82,
+      "clearcoat": 0.12,
+      "texture_type": "brushed_metal"
+    },
+    {
+      "id": "cream_white",
+      "name_zh": "陶瓷奶油白",
+      "name_en": "Ceramic Cream White",
+      "swatch": "#e9e3d7",
+      "color": "#ebe5d9",
+      "roughness": 0.42,
+      "metalness": 0.05,
+      "clearcoat": 0.28,
+      "texture_type": "ceramic_satin"
+    }
+  ],
+  "lightings": [
+    {
+      "id": "studio_dark",
+      "name_zh": "暗室轮廓光",
+      "name_en": "Studio Dark Rim",
+      "background": "#0c1017",
+      "floor_color": "#111620",
+      "key": { "color": "#f4f7ff", "intensity": 2.35, "position": [4.5, 5.8, 4.2] },
+      "fill": { "color": "#7298d6", "intensity": 0.85, "position": [-4.6, 2.4, 3.0] },
+      "rim": { "color": "#4bd4ff", "intensity": 2.25, "position": [-2.8, 3.8, -4.6] },
+      "ambient": { "color": "#1e2a3b", "intensity": 0.58 },
+      "exposure": 1.12
+    },
+    {
+      "id": "soft_daylight",
+      "name_zh": "柔和日光棚",
+      "name_en": "Soft Daylight Cyclorama",
+      "background": "#d8dfe8",
+      "floor_color": "#cfd7e2",
+      "key": { "color": "#ffffff", "intensity": 2.55, "position": [4.2, 6.8, 4.8] },
+      "fill": { "color": "#dceaff", "intensity": 1.45, "position": [-4.5, 4.2, 3.8] },
+      "rim": { "color": "#fff5e4", "intensity": 1.25, "position": [0.5, 4.6, -4.8] },
+      "ambient": { "color": "#e6edf7", "intensity": 1.15 },
+      "exposure": 1.04
+    },
+    {
+      "id": "warm_gallery",
+      "name_zh": "暖色声学展厅",
+      "name_en": "Warm Acoustic Gallery",
+      "background": "#1d1714",
+      "floor_color": "#261e19",
+      "key": { "color": "#ffd9a8", "intensity": 2.5, "position": [4.6, 5.2, 3.8] },
+      "fill": { "color": "#b88d6b", "intensity": 0.95, "position": [-4.4, 2.8, 2.6] },
+      "rim": { "color": "#ff9e5e", "intensity": 2.05, "position": [-3.0, 3.6, -4.2] },
+      "ambient": { "color": "#3d2c20", "intensity": 0.68 },
+      "exposure": 1.14
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "tweeter_focus",
+      "part_id": "tweeter",
+      "label_zh": "丝膜高音",
+      "title_zh": "28mm 丝膜球顶高音与声学导波盘",
+      "summary_zh": "高阻尼涂层丝膜配合 CNC 铝制浅指数导波盘，降低 2.15 kHz 分频点相位失真并稳定声像定位。",
+      "metrics": [
+        { "k": "振膜规格", "v": "28 mm 阻尼丝膜球顶" },
+        { "k": "高频延伸", "v": "高达 28 kHz (-1.5 dB)" },
+        { "k": "水平扩散", "v": "110° 恒指向性导波" }
+      ],
+      "anchor_local": [0.0, 0.14, 0.16],
+      "camera_position": [1.18, 1.42, 2.92],
+      "camera_target": [0.0, 1.15, 2.32],
+      "recommended_explode": 0.70
+    },
+    {
+      "id": "woofer_focus",
+      "part_id": "woofer",
+      "label_zh": "凯夫拉低音",
+      "title_zh": "6.5 英寸凯夫拉编织低音单元",
+      "summary_zh": "高强度芳纶纤维编织锥盆结合长冲程橡胶悬边，有效抑制盆分裂失真，保证低频结实瞬态。",
+      "metrics": [
+        { "k": "单元口径", "v": "6.5 英寸 (165 mm)" },
+        { "k": "振膜材质", "v": "双层凯夫拉编织复合" },
+        { "k": "低频下潜", "v": "38 Hz (-1.5 dB)" }
+      ],
+      "anchor_local": [0.0, 0.0, 0.18],
+      "camera_position": [-1.42, -0.22, 2.94],
+      "camera_target": [0.0, -0.50, 2.12],
+      "recommended_explode": 0.70
+    },
+    {
+      "id": "crossover_focus",
+      "part_id": "crossover_pcb",
+      "label_zh": "精密分频器",
+      "title_zh": "四阶 Linkwitz-Riley 精密分频器 PCB",
+      "summary_zh": "独立减震悬挂的 2oz 厚铜双层分频板，匹配误差 < 1% 的薄膜电容与空心电感，降低互调干扰。",
+      "metrics": [
+        { "k": "分频点", "v": "2,150 Hz (24 dB/oct)" },
+        { "k": "电容规格", "v": "金属化聚丙烯音频薄膜" },
+        { "k": "PCB 工艺", "v": "2oz 沉金双层屏蔽走线" }
+      ],
+      "anchor_local": [0.18, 0.22, 0.08],
+      "camera_position": [3.92, 1.12, 2.55],
+      "camera_target": [1.38, 0.06, -0.18],
+      "recommended_explode": 0.85
+    },
+    {
+      "id": "amp_focus",
+      "part_id": "amp_backplate",
+      "label_zh": "功放散热背板",
+      "title_zh": "后置 CNC 铝制双功放散热背板",
+      "summary_zh": "100W 低频 + 60W 高频独立双路 D 类功放，深槽阳极氧化散热鳍片实现零风扇静音散热。",
+      "metrics": [
+        { "k": "双功放功率", "v": "100W LF + 60W HF" },
+        { "k": "模拟输入", "v": "XLR 平衡 / 6.35mm TRS" },
+        { "k": "信噪比", "v": "104 dB (A 计权)" }
+      ],
+      "anchor_local": [0.0, 0.26, -0.18],
+      "camera_position": [-2.35, 0.95, -3.55],
+      "camera_target": [0.0, 0.02, -1.65],
+      "recommended_explode": 0.45
+    }
+  ]
+}
